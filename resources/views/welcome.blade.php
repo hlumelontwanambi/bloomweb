@@ -6,7 +6,7 @@
   <title>Where We Bloom — Nurturing Growth. Supporting Minds.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
   <style>
     /* ================================================================
        DESIGN TOKENS
@@ -35,7 +35,7 @@
       --border-dark:  oklch(80%   0.015 80);
 
       /* Type */
-      --font-display: 'Cormorant Garant', Georgia, serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-body:    'DM Sans', system-ui, sans-serif;
 
       /* Easing */
@@ -163,8 +163,16 @@
       font-weight: 500;
       letter-spacing: -0.01em;
       color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
     .nav-logo em { font-style: normal; color: var(--green-mid); }
+    .nav-logo-mark {
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
     .nav-links {
       display: flex;
       gap: 32px;
@@ -672,25 +680,48 @@
     }
 
     /* ================================================================
-       SECTION — WHO WE SERVE
+       SECTION — WHO WE SERVE  (editorial single-statement)
     ================================================================ */
-    .serve-header { margin-bottom: clamp(44px, 6vw, 72px); }
-    .serve-header .eyebrow { margin-bottom: 16px; }
-    .serve-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(40px, 8vw, 120px);
+    .serve-section { position: relative; }
+    .serve-editorial {
+      max-width: 1080px;
+      margin-inline: auto;
+      position: relative;
     }
-    .serve-block h3 {
-      font-family: var(--font-display);
-      font-size: clamp(20px, 2.2vw, 29px);
-      font-weight: 400;
-      color: var(--text);
-      padding-bottom: 16px;
-      margin-bottom: 24px;
+    .serve-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      margin-bottom: clamp(36px, 5vw, 60px);
       border-bottom: 1px solid var(--border);
     }
-    .tag-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .serve-meta-num {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-3);
+      letter-spacing: 0.02em;
+    }
+    .serve-statement {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.8vw, 64px);
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      max-width: 22ch;
+      margin-bottom: clamp(36px, 5vw, 56px);
+    }
+    .serve-statement em {
+      font-style: italic;
+      color: var(--green-mid);
+    }
+    .serve-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
     .tag {
       font-size: 13.5px;
       font-weight: 400;
@@ -699,65 +730,54 @@
       color: var(--green-dark);
       background: var(--green-xlight);
     }
-    .tag.warm { color: var(--warm); background: var(--warm-light); }
-    .collab-list li {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 15px;
-      color: var(--text-2);
-      padding-block: 13px;
-      border-bottom: 1px solid var(--border);
-      transition: color 180ms ease-out, padding-left 200ms ease-out;
-    }
-    .collab-list li:first-child { border-top: 1px solid var(--border); }
-    .collab-list li:hover { color: var(--text); padding-left: 8px; }
-    .collab-list li::before {
-      content: '';
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--green-light);
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 740px) {
-      .serve-grid { grid-template-columns: 1fr; }
-    }
 
     /* ================================================================
-       SECTION — SAFEGUARDING  (dark bg)
+       SECTION — SAFEGUARDING  (dark bg, editorial single-statement)
     ================================================================ */
-    .safe-section { background: var(--bg-dark); }
-    .safe-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(40px, 8vw, 120px);
-      align-items: start;
+    .safe-section { background: var(--bg-dark); position: relative; overflow: hidden; }
+    .safe-section::before {
+      content: '';
+      position: absolute;
+      top: -180px;
+      right: -180px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, oklch(49% 0.135 148 / 0.20), transparent 70%);
+      pointer-events: none;
     }
-    .safe-left .eyebrow { color: var(--green-light); margin-bottom: 20px; }
-    .safe-left h2 { color: var(--bg); margin-bottom: 20px; }
-    .safe-left p { font-size: 15px; color: oklch(72% 0.010 75); line-height: 1.72; }
-    .safe-list { border-top: 1px solid oklch(28% 0.010 70); }
-    .safe-item {
-      padding-block: 22px;
-      border-bottom: 1px solid oklch(28% 0.010 70);
+    .safe-editorial {
+      max-width: 980px;
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
     }
-    .safe-item-title {
+    .safe-mark {
+      width: clamp(56px, 6vw, 84px);
+      height: clamp(56px, 6vw, 84px);
+      margin-bottom: 32px;
+    }
+    .safe-statement {
       font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 400;
+      font-size: clamp(36px, 5.2vw, 72px);
+      font-weight: 300;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
       color: var(--bg);
-      margin-bottom: 7px;
+      max-width: 16ch;
+      margin-bottom: clamp(28px, 4vw, 44px);
     }
-    .safe-item p {
-      font-size: 14px;
-      color: oklch(62% 0.010 75);
-      line-height: 1.6;
+    .safe-statement em {
+      font-style: italic;
+      color: oklch(72% 0.090 148);
     }
-
-    @media (max-width: 740px) {
-      .safe-inner { grid-template-columns: 1fr; }
+    .safe-lede {
+      font-size: clamp(16px, 1.5vw, 19px);
+      line-height: 1.72;
+      color: oklch(78% 0.012 75);
+      max-width: 56ch;
+      padding-top: 32px;
+      border-top: 1px solid oklch(28% 0.010 70);
     }
 
     /* ================================================================
@@ -864,7 +884,23 @@
 ══════════════════════════════════════════ -->
 <nav class="nav" id="nav" aria-label="Main navigation">
   <div class="nav-inner">
-    <a href="#hero" class="nav-logo">Where We <em>Bloom</em></a>
+    <a href="#hero" class="nav-logo">
+      <svg class="nav-logo-mark" viewBox="0 0 80 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color:var(--green-mid)">
+        <!-- Small figure -->
+        <circle cx="11" cy="30" r="3" fill="currentColor"/>
+        <line x1="11" y1="33" x2="11" y2="42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <polyline points="6.5,38 11,35.5 15.5,38" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Medium figure -->
+        <circle cx="38" cy="24" r="4" fill="currentColor"/>
+        <line x1="38" y1="28" x2="38" y2="42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <polyline points="32,35 38,32 44,35" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Large figure -->
+        <circle cx="67" cy="17.5" r="5.5" fill="currentColor"/>
+        <line x1="67" y1="23" x2="67" y2="42" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <polyline points="59.5,31.5 67,28 74.5,31.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Where We <em>Bloom</em>
+    </a>
     <ul class="nav-links">
       <li><a href="#vision">Vision</a></li>
       <li><a href="#values">Values</a></li>
@@ -941,7 +977,7 @@
 
     <div class="hero-quote">
       <p>"A safe and empowering space where young people can grow
-      academically, build confidence, and work toward a brighter future."</p>
+      academically, build confidence and work toward a brighter future."</p>
     </div>
   </div>
 
@@ -998,13 +1034,13 @@
       <div>
         <blockquote class="pullquote reveal">
           A safe and empowering space where young people can grow
-          academically, build confidence, discover opportunities, and
+          academically, build confidence, discover opportunities and
           work toward a brighter future.
         </blockquote>
         <p class="body-lg reveal d-1">
           We believe that every learner, regardless of circumstance, carries
           the capacity to thrive. Our work is to nurture that potential
-          through guidance, support, and an unwavering belief in who each
+          through guidance, support and an unwavering belief in who each
           young person can become.
         </p>
       </div>
@@ -1037,8 +1073,8 @@
           Where We Bloom integrates basic social work principles into
           educational support to strengthen learner wellbeing and learning
           readiness. We recognize that a child's capacity to learn is
-          inseparable from their emotional, social, and environmental
-          circumstances — and we show up for all of it.
+          inseparable from their emotional, social and environmental
+          circumstances and we show up for all of it.
         </p>
       </div>
 
@@ -1061,7 +1097,7 @@
         </h2>
       </div>
       <p class="body-lg reveal d-2">
-        Five principles shape every interaction, every session, and every
+        Five principles shape every interaction, every session and every
         decision we make in service of the communities and learners we support.
       </p>
     </div>
@@ -1072,7 +1108,7 @@
         <span class="value-num" aria-hidden="true">01</span>
         <div class="value-body">
           <h3 class="value-name">Compassion</h3>
-          <p class="value-desc">We approach all individuals and communities with empathy, care, and understanding — meeting each person where they are, without judgment.</p>
+          <p class="value-desc">We approach all individuals and communities with empathy, care and understanding meeting each person where they are, without judgment.</p>
         </div>
       </li>
 
@@ -1080,7 +1116,7 @@
         <span class="value-num" aria-hidden="true">02</span>
         <div class="value-body">
           <h3 class="value-name">Respect &amp; Dignity</h3>
-          <p class="value-desc">We uphold the inherent worth, dignity, and rights of every individual — because every learner deserves to be seen, heard, and valued.</p>
+          <p class="value-desc">We uphold the inherent worth, dignity and rights of every individual because every learner deserves to be seen, heard and valued.</p>
         </div>
       </li>
 
@@ -1088,7 +1124,7 @@
         <span class="value-num" aria-hidden="true">03</span>
         <div class="value-body">
           <h3 class="value-name">Empowerment</h3>
-          <p class="value-desc">We promote resilience, self-development, informed decision-making, and personal growth within individuals, families, and communities.</p>
+          <p class="value-desc">We promote resilience, self-development, informed decision-making and personal growth within individuals, families and communities.</p>
         </div>
       </li>
 
@@ -1096,7 +1132,7 @@
         <span class="value-num" aria-hidden="true">04</span>
         <div class="value-body">
           <h3 class="value-name">Integrity</h3>
-          <p class="value-desc">We are committed to ethical conduct, accountability, honesty, and transparency in all aspects of our work — always.</p>
+          <p class="value-desc">We are committed to ethical conduct, accountability, honesty and transparency in all aspects of our work - always.</p>
         </div>
       </li>
 
@@ -1104,7 +1140,7 @@
         <span class="value-num" aria-hidden="true">05</span>
         <div class="value-body">
           <h3 class="value-name">Collaboration</h3>
-          <p class="value-desc">We believe in working collaboratively with communities, schools, healthcare professionals, and stakeholders to strengthen support systems.</p>
+          <p class="value-desc">We believe in working collaboratively with communities, schools, healthcare professionals and stakeholders to strengthen support systems.</p>
         </div>
       </li>
 
@@ -1134,7 +1170,7 @@
       <h3 class="svc-name">One-on-One Educational Support</h3>
       <p class="svc-desc">
         Personalized guidance sessions tailored to each learner's unique
-        circumstances, barriers, and aspirations. We work with the whole
+        circumstances, barriers and aspirations. We work with the whole
         person, not only the student.
       </p>
       <ul class="svc-list" aria-label="Service details">
@@ -1154,7 +1190,7 @@
       <h3 class="svc-name">Group Workshops</h3>
       <p class="svc-desc">
         Safe, facilitated group spaces where learners build confidence,
-        develop coping strategies, and explore who they are and
+        develop coping strategies and explore who they are and
         where they want to go.
       </p>
       <ul class="svc-list" aria-label="Service details">
@@ -1173,8 +1209,8 @@
       <p class="svc-tag">Future-Ready</p>
       <h3 class="svc-name">Educational Support Activities</h3>
       <p class="svc-desc">
-        Practical preparation for life after school — helping learners
-        navigate applications, understand their options, and chart
+        Practical preparation for life after school, helping learners
+        navigate applications, understand their options and chart
         a course toward their potential.
       </p>
       <ul class="svc-list" aria-label="Service details">
@@ -1192,50 +1228,27 @@
 <!-- ═══════════════════════════════════════
      WHO WE SERVE
 ══════════════════════════════════════════ -->
-<section class="section" id="community" aria-labelledby="serve-heading">
+<section class="section serve-section" id="community" aria-labelledby="serve-heading">
   <div class="container">
+    <div class="serve-editorial">
 
-    <div class="serve-header">
-      <p class="eyebrow reveal">Who We Serve</p>
-      <h2 class="display-lg reveal d-1" id="serve-heading" style="max-width: 16ch;">
-        The learners and communities at our core.
-      </h2>
-    </div>
-
-    <div class="serve-grid">
-
-      <div>
-        <div class="serve-block reveal">
-          <h3>Primary Focus</h3>
-          <div class="tag-group">
-            <span class="tag">Grade 10&ndash;12 Learners</span>
-            <span class="tag">Senior Students</span>
-            <span class="tag">Matric Candidates</span>
-          </div>
-        </div>
-
-        <div class="serve-block reveal d-1">
-          <h3>Secondary Focus</h3>
-          <div class="tag-group">
-            <span class="tag warm">Grade 8&ndash;9 Learners</span>
-            <span class="tag warm">Parents &amp; Caregivers</span>
-            <span class="tag warm">Youth Groups</span>
-          </div>
-        </div>
+      <div class="serve-meta reveal">
+        <p class="eyebrow">Who We Serve</p>
+        <p class="serve-meta-num" aria-hidden="true">06</p>
       </div>
 
-      <div class="reveal d-2">
-        <h3 style="font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 29px); font-weight: 400; color: var(--text); padding-bottom: 16px; margin-bottom: 0; border-bottom: 1px solid var(--border);">
-          We collaborate with
-        </h3>
-        <ul class="collab-list" aria-label="Collaboration partners">
-          <li>Schools and educators</li>
-          <li>Community organisations</li>
-          <li>NGOs and social services</li>
-          <li>Youth development programmes</li>
-          <li>Local businesses and sponsors</li>
-          <li>Healthcare professionals</li>
-        </ul>
+      <h2 class="serve-statement reveal d-1" id="serve-heading">
+        Our focus is on
+        <em>high&nbsp;school&nbsp;learners</em>
+        &mdash; alongside the parents, caregivers and youth groups
+        who shape the world around them.
+      </h2>
+
+      <div class="serve-tags reveal d-2" aria-hidden="true">
+        <span class="tag">Grade 8&ndash;12 Learners</span>
+        <span class="tag">Parents</span>
+        <span class="tag">Caregivers</span>
+        <span class="tag">Youth Groups</span>
       </div>
 
     </div>
@@ -1245,46 +1258,32 @@
 
 <!-- ═══════════════════════════════════════
      SAFEGUARDING
-══════════════════════════════════ -->
+══════════════════════════════════════════ -->
 <section class="safe-section section" aria-labelledby="safe-heading">
   <div class="container">
-    <div class="safe-inner">
+    <div class="safe-editorial">
 
-      <div class="safe-left">
-        <p class="eyebrow reveal">Safeguarding</p>
-        <h2 class="display-md reveal d-1" id="safe-heading">
-          Safety is never an afterthought.
-        </h2>
-        <p class="reveal d-2">
-          The initiative prioritises the safety and wellbeing of all learners.
-          We operate within clear ethical boundaries and a psychosocial
-          framework that goes beyond academics to recognise the whole person
-          in their full context.
-        </p>
+      <div class="safe-mark reveal-left" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="100%" height="100%">
+          <circle cx="40" cy="40" r="38" fill="none" stroke="oklch(89% 0.055 148)" stroke-width="0.6" opacity="0.4"></circle>
+          <circle cx="40" cy="40" r="28" fill="none" stroke="oklch(89% 0.055 148)" stroke-width="0.6" opacity="0.6"></circle>
+          <path d="M40 18 L48 36 L40 52 L32 36 Z" fill="oklch(89% 0.055 148)" opacity="0.55"></path>
+        </svg>
       </div>
 
-      <ul class="safe-list" aria-label="Safeguarding principles">
-        <li class="safe-item reveal">
-          <h4 class="safe-item-title">Confidentiality</h4>
-          <p>Maintained within professional limits, so learners can speak freely and feel safe.</p>
-        </li>
-        <li class="safe-item reveal d-1">
-          <h4 class="safe-item-title">Mandatory Reporting</h4>
-          <p>Abuse or risk is always reported. We never look away from harm.</p>
-        </li>
-        <li class="safe-item reveal d-2">
-          <h4 class="safe-item-title">Informed Consent</h4>
-          <p>Learner assent and informed consent are obtained before any engagement begins.</p>
-        </li>
-        <li class="safe-item reveal d-3">
-          <h4 class="safe-item-title">Professional Boundaries</h4>
-          <p>Clear, consistent boundaries protect both learners and practitioners.</p>
-        </li>
-        <li class="safe-item reveal d-4">
-          <h4 class="safe-item-title">Child Protection Compliance</h4>
-          <p>Full compliance with child protection legislation and established best practice.</p>
-        </li>
-      </ul>
+      <p class="eyebrow reveal" style="color: var(--green-light); margin-bottom: 28px;">Safeguarding</p>
+
+      <h2 class="safe-statement reveal d-1" id="safe-heading">
+        Safety is never an
+        <em>afterthought.</em>
+      </h2>
+
+      <p class="safe-lede reveal d-2">
+        The initiative prioritises the safety and wellbeing of all learners.
+        We operate within clear ethical boundaries and a psychosocial framework
+        that goes beyond academics &mdash; to recognise the whole person, in their
+        full context, at every step.
+      </p>
 
     </div>
   </div>
@@ -1293,7 +1292,7 @@
 
 <!-- ═══════════════════════════════════════
      PSYCHOSOCIAL APPROACH
-══════════════════════════════════ -->
+══════════════════════════════════════════ -->
 <section class="psych-section section" aria-labelledby="psych-heading">
   <div class="container">
     <div class="psych-inner">
@@ -1310,9 +1309,9 @@
         <p class="reveal d-2">
           Where We Bloom incorporates a social work-informed psychosocial
           approach to understand and support learners in full. This includes
-          recognising environmental, emotional, and social factors that may
+          recognising environmental, emotional and social factors that may
           affect learning. We do not provide clinical therapy, but offer
-          supportive guidance, early identification of barriers, and referral
+          supportive guidance, early identification of barriers and referral
           to appropriate services when necessary.
         </p>
       </div>
@@ -1334,17 +1333,11 @@
       </h2>
       <p class="body-lg reveal d-2">
         Whether you are a learner seeking support, a school looking to
-        collaborate, or an organisation wanting to invest in the next
+        collaborate or an organisation wanting to invest in the next
         generation, we would love to hear from you.
       </p>
       <div class="cta-actions reveal d-3">
         <a href="mailto:info@wherewebloom.org" class="btn-solid">Reach Out</a>
-        <a href="#services" class="btn-ghost">
-          Explore Our Work
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2.5 7h9M7 2.5 11.5 7 7 11.5"/>
-          </svg>
-        </a>
       </div>
     </div>
   </div>
@@ -1362,7 +1355,7 @@
         <p class="footer-tagline">Nurturing growth. Supporting minds. Strengthening futures.</p>
       </div>
       <div class="footer-right">
-        <p>&copy; 2025 Where We Bloom</p>
+        <p>&copy; 2026 Where We Bloom</p>
         <p style="margin-top: 4px;">All rights reserved.</p>
       </div>
     </div>
