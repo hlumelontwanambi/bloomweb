@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');\" && cp index.html public/favicon.ico public/robots.txt public/where-we-bloom.html dist/",
         "dev": "vite --host 0.0.0.0"
     },
     "devDependencies": {
