@@ -1,4 +1,9 @@
 {
     "buildCommand": "npm run build",
-    "outputDirectory": "dist"
+    "outputDirectory": "dist",
+    "routes": [
+        { "src": "/where-we-bloom", "status": 301, "dest": "/" },
+        { "src": "/where-we-bloom.html", "status": 301, "dest": "/" },
+        { "src": "/", "dest": "/index.html" }
+    ]
 }
